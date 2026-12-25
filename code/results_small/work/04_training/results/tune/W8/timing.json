@@ -1,0 +1,16 @@
+{
+ "tag": "W8",
+ "workers_requested": 8,
+ "workers_seen": 8,
+ "tasks": 16,
+ "wait_for_workers_s": 125.58537650108337,
+ "wall_s": 9406.971004247665,
+ "first_task_start_delay_s": 0.02054142951965332,
+ "sum_task_s": 70237.55417013168,
+ "utilization": 0.933317883865278,
+ "throughput_tasks_per_h": 6.123118692934319,
+ "steps": 400,
+ "batch": 96,
+ "t_submit": 1795970299.4737227,
+ "t_done": 1795979706.444727
+}

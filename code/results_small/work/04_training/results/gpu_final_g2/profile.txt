@@ -1,0 +1,31 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                        DistributedDataParallel.forward         0.00%       0.000us         0.00%       0.000us       0.000us     306.725ms        34.73%     306.725ms      25.560ms            12  
+                                               aten::mm         1.91%      16.352ms        15.41%     131.897ms     164.051us     301.968ms        34.20%     301.968ms     375.582us           804  
+                        DistributedDataParallel.forward         2.09%      17.878ms        13.67%     117.025ms       9.752ms       0.000us         0.00%     297.678ms      24.807ms            12  
+                                           aten::linear         0.44%       3.786ms         9.15%      78.326ms      98.897us       0.000us         0.00%     282.555ms     356.762us           792  
+    autograd::engine::evaluate_function: AddmmBackward0         0.69%       5.885ms        25.12%     214.996ms     559.885us       0.000us         0.00%     150.700ms     392.448us           384  
+                                         AddmmBackward0         0.38%       3.266ms        15.97%     136.738ms     356.089us       0.000us         0.00%     133.226ms     346.943us           384  
+                                            aten::copy_         1.65%      14.105ms         8.72%      74.681ms      29.849us     119.017ms        13.48%     119.017ms      47.569us          2502  
+                                               aten::to         0.27%       2.307ms         9.93%      85.002ms      33.452us       0.000us         0.00%     115.340ms      45.391us          2541  
+                                         aten::_to_copy         1.10%       9.392ms         9.66%      82.695ms      37.555us       0.000us         0.00%     115.340ms      52.379us          2202  
+       autograd::engine::evaluate_function: MmBackward0         0.01%     119.971us         0.28%       2.404ms     200.295us       0.000us         0.00%     101.058ms       8.422ms            12  
+                                            MmBackward0         0.01%      93.719us         0.27%       2.284ms     190.297us       0.000us         0.00%     101.058ms       8.422ms            12  
+                               aten::cross_entropy_loss         0.13%       1.125ms         0.25%       2.166ms     180.513us       0.000us         0.00%      94.783ms       7.899ms            12  
+autograd::engine::evaluate_function: ScaledDotProduc...         0.18%       1.566ms         1.46%      12.479ms     129.994us       0.000us         0.00%      76.536ms     797.251us            96  
+            ScaledDotProductEfficientAttentionBackward0         0.06%     503.459us         1.28%      10.914ms     113.686us       0.000us         0.00%      76.536ms     797.251us            96  
+aten::_scaled_dot_product_efficient_attention_backwa...         0.17%       1.484ms         1.22%      10.410ms     108.442us       0.000us         0.00%      76.536ms     797.251us            96  
+                    aten::_efficient_attention_backward         0.21%       1.812ms         0.93%       7.941ms      82.718us      74.553ms         8.44%      76.536ms     797.251us            96  
+void cutlass::Kernel2<cutlass_70_tensorop_f16_s884ge...         0.00%       0.000us         0.00%       0.000us       0.000us      75.331ms         8.53%      75.331ms     697.506us           108  
+fmha_cutlassB_f16_aligned_64x64_k64_seqaligned_sm70(...         0.00%       0.000us         0.00%       0.000us       0.000us      74.553ms         8.44%      74.553ms     776.597us            96  
+                                           aten::matmul         0.01%      64.006us         0.12%       1.002ms      83.511us       0.000us         0.00%      67.684ms       5.640ms            12  
+void cutlass::Kernel2<cutlass_70_tensorop_f16_s884ge...         0.00%       0.000us         0.00%       0.000us       0.000us      67.684ms         7.66%      67.684ms       5.640ms            12  
+                                            aten::addmm         1.10%       9.449ms         1.85%      15.822ms      41.204us      66.931ms         7.58%      66.931ms     174.299us           384  
+volta_fp16_s884gemm_fp16_128x128_ldg8_relu_f2f_stage...         0.00%       0.000us         0.00%       0.000us       0.000us      60.005ms         6.80%      60.005ms     208.352us           288  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us      59.203ms         6.70%      59.203ms      59.262us           999  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      55.975ms         6.34%      55.975ms      47.117us          1188  
+autograd::engine::evaluate_function: LogSoftmaxBackw...         0.01%      68.010us         0.04%     309.922us      25.827us       0.000us         0.00%      52.737ms       4.395ms            12  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 855.961ms
+Self CUDA time total: 883.071ms

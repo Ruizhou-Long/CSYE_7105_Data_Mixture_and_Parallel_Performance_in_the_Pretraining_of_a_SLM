@@ -1,0 +1,177 @@
+{
+ "ctx": 128,
+ "windows_per_topic": 312,
+ "tokens_per_topic": 39936,
+ "topics": [
+  {
+   "topic": 0,
+   "start": 0,
+   "windows": 312,
+   "documents": 98,
+   "tokens": 39936
+  },
+  {
+   "topic": 1,
+   "start": 39936,
+   "windows": 312,
+   "documents": 98,
+   "tokens": 39936
+  },
+  {
+   "topic": 2,
+   "start": 79872,
+   "windows": 312,
+   "documents": 96,
+   "tokens": 39936
+  },
+  {
+   "topic": 3,
+   "start": 119808,
+   "windows": 312,
+   "documents": 91,
+   "tokens": 39936
+  },
+  {
+   "topic": 4,
+   "start": 159744,
+   "windows": 312,
+   "documents": 94,
+   "tokens": 39936
+  },
+  {
+   "topic": 5,
+   "start": 199680,
+   "windows": 312,
+   "documents": 91,
+   "tokens": 39936
+  },
+  {
+   "topic": 6,
+   "start": 239616,
+   "windows": 312,
+   "documents": 95,
+   "tokens": 39936
+  },
+  {
+   "topic": 7,
+   "start": 279552,
+   "windows": 312,
+   "documents": 86,
+   "tokens": 39936
+  },
+  {
+   "topic": 8,
+   "start": 319488,
+   "windows": 312,
+   "documents": 91,
+   "tokens": 39936
+  },
+  {
+   "topic": 9,
+   "start": 359424,
+   "windows": 312,
+   "documents": 89,
+   "tokens": 39936
+  },
+  {
+   "topic": 10,
+   "start": 399360,
+   "windows": 312,
+   "documents": 93,
+   "tokens": 39936
+  },
+  {
+   "topic": 11,
+   "start": 439296,
+   "windows": 312,
+   "documents": 103,
+   "tokens": 39936
+  },
+  {
+   "topic": 12,
+   "start": 479232,
+   "windows": 312,
+   "documents": 92,
+   "tokens": 39936
+  },
+  {
+   "topic": 13,
+   "start": 519168,
+   "windows": 312,
+   "documents": 95,
+   "tokens": 39936
+  },
+  {
+   "topic": 14,
+   "start": 559104,
+   "windows": 312,
+   "documents": 90,
+   "tokens": 39936
+  },
+  {
+   "topic": 15,
+   "start": 599040,
+   "windows": 312,
+   "documents": 96,
+   "tokens": 39936
+  },
+  {
+   "topic": 16,
+   "start": 638976,
+   "windows": 312,
+   "documents": 95,
+   "tokens": 39936
+  },
+  {
+   "topic": 17,
+   "start": 678912,
+   "windows": 312,
+   "documents": 88,
+   "tokens": 39936
+  },
+  {
+   "topic": 18,
+   "start": 718848,
+   "windows": 312,
+   "documents": 87,
+   "tokens": 39936
+  },
+  {
+   "topic": 19,
+   "start": 758784,
+   "windows": 312,
+   "documents": 95,
+   "tokens": 39936
+  },
+  {
+   "topic": 20,
+   "start": 798720,
+   "windows": 312,
+   "documents": 99,
+   "tokens": 39936
+  },
+  {
+   "topic": 21,
+   "start": 838656,
+   "windows": 312,
+   "documents": 91,
+   "tokens": 39936
+  },
+  {
+   "topic": 22,
+   "start": 878592,
+   "windows": 312,
+   "documents": 95,
+   "tokens": 39936
+  },
+  {
+   "topic": 23,
+   "start": 918528,
+   "windows": 312,
+   "documents": 92,
+   "tokens": 39936
+  }
+ ],
+ "reserved_shards": 120,
+ "seed": 2024
+}

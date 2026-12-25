@@ -1,0 +1,250 @@
+host d0005
+torch 2.14.1+cu126
+===== 1. smoke test: 3 steps on 1 process
+model: 8.04M parameters | 1 process(es) x 1 thread(s) | global batch 48 x 128 = 6144 tokens | 3 steps = 0.02M tokens
+host d0005 | Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz | 16 logical CPUs -> 16 physical cores | torch 2.14.1+cu126
+step     1/3 lr 2.86e-05 loss 10.8522 val - step 5.05s (bwd 2.55s)
+step     2/3 lr 5.71e-05 loss 10.8194 val - step 4.30s (bwd 2.51s)
+step     3/3 lr 8.57e-05 loss 10.7635 val - step 4.12s (bwd 2.42s)
+{
+ "nproc": 1,
+ "threads": 1,
+ "steps": 3,
+ "global_batch": 48,
+ "ctx": 128,
+ "tokens": 18432,
+ "params": 8035712,
+ "lr": 0.001,
+ "schedule": "cosine",
+ "seed": 1234,
+ "final_val_loss": null,
+ "final_train_loss": 10.7635,
+ "train_seconds": 13.47,
+ "eval_seconds": 0.0,
+ "wall_seconds": 13.47,
+ "median_step_seconds": 4.2104,
+ "median_data": 0.2173,
+ "median_fwd": 1.4835,
+ "median_bwd": 2.4654,
+ "median_opt": 0.0442,
+ "tokens_per_second_median": 1459.2,
+ "tokens_per_second_overall": 1368.4,
+ "host": "d0005",
+ "cpu": "Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz",
+ "topology": "16 logical CPUs -> 16 physical cores",
+ "torch": "2.14.1+cu126",
+ "pinned": true,
+ "bucket_mb": 25
+}
+===== 2. gradient check: 4 processes against 1
+model: 8.04M parameters | 4 process(es) x 1 thread(s) | global batch 48 x 128 = 6144 tokens | 2 steps = 0.01M tokens
+host d0005 | Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz | 16 logical CPUs -> 16 physical cores | torch 2.14.1+cu126
+GRAD CHECK (step 0): max |g - g_ref| = 2.980e-08, relative to max |g_ref| = 9.952e-08  (OK)
+step     1/2 lr 2.86e-05 loss 10.8522 val - step 5.37s (bwd 0.70s)
+step     2/2 lr 5.71e-05 loss 10.8194 val - step 1.15s (bwd 0.70s)
+{
+ "nproc": 4,
+ "threads": 1,
+ "steps": 2,
+ "global_batch": 48,
+ "ctx": 128,
+ "tokens": 12288,
+ "params": 8035712,
+ "lr": 0.001,
+ "schedule": "cosine",
+ "seed": 1234,
+ "final_val_loss": null,
+ "final_train_loss": 10.8194,
+ "train_seconds": 6.52,
+ "eval_seconds": 0.0,
+ "wall_seconds": 6.53,
+ "median_step_seconds": 3.2586,
+ "median_data": 0.0005,
+ "median_fwd": 0.4113,
+ "median_bwd": 0.7019,
+ "median_opt": 2.145,
+ "tokens_per_second_median": 1885.5,
+ "tokens_per_second_overall": 1885.5,
+ "host": "d0005",
+ "cpu": "Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz",
+ "topology": "16 logical CPUs -> 16 physical cores",
+ "torch": "2.14.1+cu126",
+ "pinned": true,
+ "bucket_mb": 25
+}
+===== 3. step time with 1 process(es)
+model: 8.04M parameters | 1 process(es) x 1 thread(s) | global batch 48 x 128 = 6144 tokens | 12 steps = 0.07M tokens
+host d0005 | Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz | 16 logical CPUs -> 16 physical cores | torch 2.14.1+cu126
+step    10/12 lr 2.86e-04 loss 10.4789 val - step 4.10s (bwd 2.51s)
+step    12/12 lr 3.43e-04 loss 10.4061 val - step 4.09s (bwd 2.52s)
+{
+ "nproc": 1,
+ "threads": 1,
+ "steps": 12,
+ "global_batch": 48,
+ "ctx": 128,
+ "tokens": 73728,
+ "params": 8035712,
+ "lr": 0.001,
+ "schedule": "cosine",
+ "seed": 1234,
+ "final_val_loss": null,
+ "final_train_loss": 10.4061,
+ "train_seconds": 49.22,
+ "eval_seconds": 0.0,
+ "wall_seconds": 49.22,
+ "median_step_seconds": 4.0981,
+ "median_data": 0.0926,
+ "median_fwd": 1.4783,
+ "median_bwd": 2.4922,
+ "median_opt": 0.0441,
+ "tokens_per_second_median": 1499.2,
+ "tokens_per_second_overall": 1498.0,
+ "host": "d0005",
+ "cpu": "Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz",
+ "topology": "16 logical CPUs -> 16 physical cores",
+ "torch": "2.14.1+cu126",
+ "pinned": true,
+ "bucket_mb": 25
+}
+===== 3. step time with 2 process(es)
+model: 8.04M parameters | 2 process(es) x 1 thread(s) | global batch 48 x 128 = 6144 tokens | 12 steps = 0.07M tokens
+host d0005 | Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz | 16 logical CPUs -> 16 physical cores | torch 2.14.1+cu126
+step    10/12 lr 2.86e-04 loss 10.4789 val - step 2.63s (bwd 1.64s)
+step    12/12 lr 3.43e-04 loss 10.4061 val - step 2.63s (bwd 1.63s)
+{
+ "nproc": 2,
+ "threads": 1,
+ "steps": 12,
+ "global_batch": 48,
+ "ctx": 128,
+ "tokens": 73728,
+ "params": 8035712,
+ "lr": 0.001,
+ "schedule": "cosine",
+ "seed": 1234,
+ "final_val_loss": null,
+ "final_train_loss": 10.4061,
+ "train_seconds": 29.7,
+ "eval_seconds": 0.0,
+ "wall_seconds": 29.71,
+ "median_step_seconds": 2.6308,
+ "median_data": 0.0004,
+ "median_fwd": 0.9507,
+ "median_bwd": 1.6312,
+ "median_opt": 0.0515,
+ "tokens_per_second_median": 2335.4,
+ "tokens_per_second_overall": 2482.3,
+ "host": "d0005",
+ "cpu": "Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz",
+ "topology": "16 logical CPUs -> 16 physical cores",
+ "torch": "2.14.1+cu126",
+ "pinned": true,
+ "bucket_mb": 25
+}
+===== 3. step time with 4 process(es)
+model: 8.04M parameters | 4 process(es) x 1 thread(s) | global batch 48 x 128 = 6144 tokens | 12 steps = 0.07M tokens
+host d0005 | Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz | 16 logical CPUs -> 16 physical cores | torch 2.14.1+cu126
+step    10/12 lr 2.86e-04 loss 10.4789 val - step 1.45s (bwd 0.90s)
+step    12/12 lr 3.43e-04 loss 10.4061 val - step 1.13s (bwd 0.69s)
+{
+ "nproc": 4,
+ "threads": 1,
+ "steps": 12,
+ "global_batch": 48,
+ "ctx": 128,
+ "tokens": 73728,
+ "params": 8035712,
+ "lr": 0.001,
+ "schedule": "cosine",
+ "seed": 1234,
+ "final_val_loss": null,
+ "final_train_loss": 10.4061,
+ "train_seconds": 17.02,
+ "eval_seconds": 0.0,
+ "wall_seconds": 17.03,
+ "median_step_seconds": 1.4496,
+ "median_data": 0.0003,
+ "median_fwd": 0.4902,
+ "median_bwd": 0.9029,
+ "median_opt": 0.055,
+ "tokens_per_second_median": 4238.3,
+ "tokens_per_second_overall": 4332.7,
+ "host": "d0005",
+ "cpu": "Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz",
+ "topology": "16 logical CPUs -> 16 physical cores",
+ "torch": "2.14.1+cu126",
+ "pinned": true,
+ "bucket_mb": 25
+}
+===== 3. step time with 8 process(es)
+model: 8.04M parameters | 8 process(es) x 1 thread(s) | global batch 48 x 128 = 6144 tokens | 12 steps = 0.07M tokens
+host d0005 | Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz | 16 logical CPUs -> 16 physical cores | torch 2.14.1+cu126
+step    10/12 lr 2.86e-04 loss 10.4789 val - step 0.65s (bwd 0.41s)
+step    12/12 lr 3.43e-04 loss 10.4061 val - step 0.64s (bwd 0.39s)
+{
+ "nproc": 8,
+ "threads": 1,
+ "steps": 12,
+ "global_batch": 48,
+ "ctx": 128,
+ "tokens": 73728,
+ "params": 8035712,
+ "lr": 0.001,
+ "schedule": "cosine",
+ "seed": 1234,
+ "final_val_loss": null,
+ "final_train_loss": 10.4061,
+ "train_seconds": 7.89,
+ "eval_seconds": 0.0,
+ "wall_seconds": 7.91,
+ "median_step_seconds": 0.6516,
+ "median_data": 0.0002,
+ "median_fwd": 0.1962,
+ "median_bwd": 0.4035,
+ "median_opt": 0.0504,
+ "tokens_per_second_median": 9429.7,
+ "tokens_per_second_overall": 9341.7,
+ "host": "d0005",
+ "cpu": "Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz",
+ "topology": "16 logical CPUs -> 16 physical cores",
+ "torch": "2.14.1+cu126",
+ "pinned": true,
+ "bucket_mb": 25
+}
+===== 3. step time with 16 process(es)
+model: 8.04M parameters | 16 process(es) x 1 thread(s) | global batch 48 x 128 = 6144 tokens | 12 steps = 0.07M tokens
+host d0005 | Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz | 16 logical CPUs -> 16 physical cores | torch 2.14.1+cu126
+step    10/12 lr 2.86e-04 loss 10.4789 val - step 0.48s (bwd 0.33s)
+step    12/12 lr 3.43e-04 loss 10.4061 val - step 0.48s (bwd 0.31s)
+{
+ "nproc": 16,
+ "threads": 1,
+ "steps": 12,
+ "global_batch": 48,
+ "ctx": 128,
+ "tokens": 73728,
+ "params": 8035712,
+ "lr": 0.001,
+ "schedule": "cosine",
+ "seed": 1234,
+ "final_val_loss": null,
+ "final_train_loss": 10.4061,
+ "train_seconds": 5.8,
+ "eval_seconds": 0.0,
+ "wall_seconds": 5.87,
+ "median_step_seconds": 0.4825,
+ "median_data": 0.0002,
+ "median_fwd": 0.1058,
+ "median_bwd": 0.3198,
+ "median_opt": 0.0587,
+ "tokens_per_second_median": 12734.3,
+ "tokens_per_second_overall": 12711.9,
+ "host": "d0005",
+ "cpu": "Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz",
+ "topology": "16 logical CPUs -> 16 physical cores",
+ "torch": "2.14.1+cu126",
+ "pinned": true,
+ "bucket_mb": 25
+}
+===== done

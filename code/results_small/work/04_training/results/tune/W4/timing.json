@@ -1,0 +1,16 @@
+{
+ "tag": "W4",
+ "workers_requested": 4,
+ "workers_seen": 4,
+ "tasks": 8,
+ "wait_for_workers_s": 53.69301176071167,
+ "wall_s": 9612.378404140472,
+ "first_task_start_delay_s": 0.015350818634033203,
+ "sum_task_s": 36773.13258552551,
+ "utilization": 0.9564004619732228,
+ "throughput_tasks_per_h": 2.996136730072401,
+ "steps": 400,
+ "batch": 96,
+ "t_submit": 1795970227.5804052,
+ "t_done": 1795979839.9588094
+}

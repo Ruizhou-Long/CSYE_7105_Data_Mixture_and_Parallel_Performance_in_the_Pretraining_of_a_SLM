@@ -1,0 +1,16 @@
+{
+ "tag": "W16",
+ "workers_requested": 16,
+ "workers_seen": 16,
+ "tasks": 32,
+ "wait_for_workers_s": 1020.4877214431763,
+ "wall_s": 9277.550400972366,
+ "first_task_start_delay_s": 0.03515768051147461,
+ "sum_task_s": 136905.60104823112,
+ "utilization": 0.9222908737437461,
+ "throughput_tasks_per_h": 12.417070780658443,
+ "steps": 400,
+ "batch": 96,
+ "t_submit": 1795971319.6695158,
+ "t_done": 1795980597.2199168
+}

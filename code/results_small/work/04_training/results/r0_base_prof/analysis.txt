@@ -1,0 +1,20 @@
+profiled window: 1143.7 ms for 2 step(s) = 571.8 ms per step
+GPU busy (computation, copies): 98.7%   idle: 1.3% (7.2 ms per step)
+kernels per step: 4774; median duration 33.2 us; shorter than 20 us: 46% of the kernels, 2.3% of the busy time
+idle gaps: 10533 between kernels; gaps < 50 us (launch type) add up to 5.1 ms per step; 1 gaps >= 1 ms (input / synchronization type) add up to 0.9 ms per step
+
+kind of GPU work                             ms per step  share of busy  kernels/step
+matrix products (GEMM)                            310.02          54.9%           984
+elementwise and other small kernels               148.46          26.3%          3175
+softmax / cross-entropy                            70.00          12.4%            32
+layer norm                                         17.36           3.1%           272
+reductions                                         11.44           2.0%           265
+optimizer, grad clipping, loss scaling              6.69           1.2%            46
+memory set                                          0.62           0.1%           488
+memory copies (host/device)                         0.10           0.0%             5
+
+communication: no NCCL kernels in this trace (single GPU, or the profiled window had no all-reduce)
+
+diagnosis (rules of thumb):
+  - the GPU is busy 99% of the time: not launch- or input-bound
+  - matrix products are only 55% of the busy time, memory-bound kernels (elementwise, layer norm, softmax, reductions) 44% -> MEMORY-BOUND: fuse them (torch.compile), fewer reads and writes

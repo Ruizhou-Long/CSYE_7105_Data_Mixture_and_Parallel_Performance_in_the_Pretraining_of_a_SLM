@@ -1,0 +1,16 @@
+{
+ "tag": "W1",
+ "workers_requested": 1,
+ "workers_seen": 1,
+ "tasks": 2,
+ "wait_for_workers_s": 33.11933445930481,
+ "wall_s": 7227.333580255508,
+ "first_task_start_delay_s": 0.012729644775390625,
+ "sum_task_s": 7227.307741165161,
+ "utilization": 0.9999964248100547,
+ "throughput_tasks_per_h": 0.9962180270286428,
+ "steps": 400,
+ "batch": 96,
+ "t_submit": 1795970217.186091,
+ "t_done": 1795977444.5196712
+}

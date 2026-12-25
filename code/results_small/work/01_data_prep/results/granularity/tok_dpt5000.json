@@ -1,0 +1,14 @@
+{
+ "workers": 16,
+ "tasks": 438,
+ "tasks_run": 438,
+ "docs_per_task": 5000,
+ "wall_seconds": 65.14,
+ "docs_dropped": 0,
+ "drop_list": null,
+ "tokens_run": 2254686265,
+ "tokens_per_second": 34612308.5,
+ "sum_task_seconds": 1008.87,
+ "host": "d0033",
+ "cpu": "Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz"
+}

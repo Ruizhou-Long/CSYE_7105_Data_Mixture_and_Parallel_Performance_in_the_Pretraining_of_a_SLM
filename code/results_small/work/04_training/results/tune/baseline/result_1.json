@@ -1,0 +1,19 @@
+{
+ "lr": 0.0005,
+ "wd": 0.1,
+ "schedule": "constant_cooldown",
+ "seed": 2,
+ "name": "lr0.0005_wd0.1_cd_s2",
+ "tag": "baseline",
+ "final_val_loss": 6.532744914293289,
+ "final_train_loss": 6.5876,
+ "train_seconds": 3274.53,
+ "median_step_seconds": 8.1196,
+ "start": 1795969722.9968636,
+ "end": 1795973128.637244,
+ "task_seconds": 3405.640380382538,
+ "host": "d0031",
+ "cpu": "Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz",
+ "worker": "none",
+ "wall_with_start_s": 3411.1824703216553
+}

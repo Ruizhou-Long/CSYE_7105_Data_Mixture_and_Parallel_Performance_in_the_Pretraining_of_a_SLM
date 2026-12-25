@@ -1,0 +1,23 @@
+trace: /scratch/long.ru/project/work/04_training/results/r3_c_m64_prof/trace.json | dividing by 2 profiled step(s)
+profiled window: 783.5 ms for 2 step(s) = 391.8 ms per step
+GPU busy (computation, copies): 99.2%   idle: 0.8% (3.3 ms per step)
+kernels per step: 1022; median duration 18.2 us; shorter than 20 us: 51% of the kernels, 0.8% of the busy time
+idle gaps: 2289 between kernels; gaps < 50 us (launch type) add up to 1.3 ms per step; 1 gaps >= 1 ms (input / synchronization type) add up to 0.7 ms per step
+
+kind of GPU work                             ms per step  share of busy  kernels/step
+matrix products (GEMM)                            235.31          60.6%           214
+attention kernels                                  63.42          16.3%            32
+softmax / cross-entropy                            27.19           7.0%             8
+elementwise and other small kernels                25.75           6.6%           455
+layer norm                                         22.15           5.7%            70
+reductions                                          7.74           2.0%           197
+optimizer, grad clipping, loss scaling              6.65           1.7%            46
+memory set                                          0.13           0.0%           118
+memory copies (host/device)                         0.09           0.0%             5
+kernels written by torch.compile (triton_*): 490 per step, 79.6 ms per step = 20.5% of the busy time (they are counted in the kinds above by their names)
+
+communication: no NCCL kernels in this trace (single GPU, or the profiled window had no all-reduce)
+
+diagnosis (rules of thumb):
+  - the GPU is busy 99% of the time: not launch- or input-bound
+  - matrix products and attention are 77% of the busy time -> COMPUTE-BOUND (good): what is left is the precision and the hardware peak

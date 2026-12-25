@@ -1,0 +1,20 @@
+profiled window: 885.9 ms for 2 step(s) = 442.9 ms per step
+GPU busy (computation, copies): 98.2%   idle: 1.8% (8.1 ms per step)
+kernels per step: 4214; median duration 12.3 us; shorter than 20 us: 57% of the kernels, 3.0% of the busy time
+idle gaps: 8837 between kernels; gaps < 50 us (launch type) add up to 4.3 ms per step; 2 gaps >= 1 ms (input / synchronization type) add up to 2.7 ms per step
+
+kind of GPU work                             ms per step  share of busy  kernels/step
+matrix products (GEMM)                            323.70          74.4%           984
+elementwise and other small kernels                44.12          10.1%          2479
+layer norm                                         32.38           7.4%           680
+softmax / cross-entropy                            27.52           6.3%            24
+optimizer, grad clipping, loss scaling              6.73           1.5%            46
+memory set                                          0.27           0.1%           200
+memory copies (host/device)                         0.10           0.0%             5
+reductions                                          0.01           0.0%             1
+
+communication: no NCCL kernels in this trace (single GPU, or the profiled window had no all-reduce)
+
+diagnosis (rules of thumb):
+  - the GPU is busy 98% of the time: not launch- or input-bound
+  - matrix products are 74% of the busy time -> COMPUTE-BOUND (good): what is left is the precision and the hardware peak
